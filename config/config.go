@@ -80,7 +80,7 @@ func Load() (*Config, error) {
 
 		Authentication: APIAuthenticationConfig{
 			Secret:     os.Getenv("JWT_SECRET"),
-			Expiration: getEnvDuration("JWT_EXPIRATION", 3600),
+			Expiration: getEnvDuration("JWT_EXPIRATION", time.Hour),
 		},
 	}
 
@@ -129,22 +129,22 @@ func validateRequired(fields ...requiredField) error {
 	return errors.Join(errs...)
 }
 
-func (c *Config) DatabaseURL() string {
+func (c *DatabaseConfig) DatabaseURL() string {
 	return fmt.Sprintf(
 		"postgresql://%s:%s@%s:%s/%s",
-		c.Database.User,
-		c.Database.Password,
-		c.Database.Host,
-		c.Database.Port,
-		c.Database.Name,
+		c.User,
+		c.Password,
+		c.Host,
+		c.Port,
+		c.Name,
 	)
 }
 
-func (c *Config) RedisURL() string {
+func (c *RedisConfig) RedisURL() string {
 	return fmt.Sprintf(
 		"redis://%s:%s/0",
-		c.Redis.Host,
-		c.Redis.Port,
+		c.Host,
+		c.Port,
 	)
 }
 
