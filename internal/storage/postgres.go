@@ -6,7 +6,7 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
-	_ "github.com/jackc/pgx/v5/stdlib"
+	_ "github.com/jackc/pgx/v5/stdlib" // registra o driver database/sql "pgx" usado por pgxpool
 )
 
 type PostgresConfig struct {
@@ -22,8 +22,8 @@ func ConnectDB(cfg PostgresConfig) (*pgxpool.Pool, error) {
 		return nil, fmt.Errorf("storage.ConnectDB: parse config: %w", err)
 	}
 
-	poolCfg.MaxConns = int32(cfg.MaxOpenConns)
-	poolCfg.MinConns = int32(cfg.MaxIdleConns)
+	poolCfg.MaxConns = int32(cfg.MaxOpenConns) // #nosec G115 -- valor vem de config interna fixa, nunca de input externo
+	poolCfg.MinConns = int32(cfg.MaxIdleConns) // #nosec G115 -- idem
 	poolCfg.MaxConnLifetime = cfg.ConnMaxLife
 
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)

@@ -1,0 +1,56 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  enable:
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - gosec
+    - bodyclose
+    - sqlclosecheck
+    - noctx
+    - unconvert
+    - unparam
+    - revive
+  settings:
+    revive:
+      # mesmo conjunto default do revive, exceto "exported" e "package-comments":
+      # o projeto não exige doc comment em todo símbolo exportado.
+      rules:
+        - name: var-declaration
+        - name: dot-imports
+        - name: blank-imports
+        - name: var-naming
+        - name: indent-error-flow
+        - name: range
+        - name: errorf
+        - name: error-naming
+        - name: error-strings
+        - name: receiver-naming
+        - name: increment-decrement
+        - name: error-return
+        - name: unexported-return
+        - name: time-naming
+        - name: context-keys-type
+        - name: context-as-argument
+        - name: empty-block
+        - name: superfluous-else
+        - name: unused-parameter
+        - name: unreachable-code
+        - name: redefines-builtin-id
+  exclusions:
+    paths:
+      - internal/db/.*\.go$ # código gerado pelo sqlc
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  exclusions:
+    paths:
+      - internal/db/.*\.go$
